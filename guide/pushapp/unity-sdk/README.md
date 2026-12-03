@@ -10,7 +10,7 @@ Static documentation shell for `pushapp.uge` (PushApp-Unity), matching the Flutt
 
 | Page | Source |
 |------|--------|
-| All sections | `content/README.md` (fallback: GitHub raw `PushApp-Unity/README.md`) |
+| All sections | `content/integration-guide.md` (local; GitHub raw is optional fallback) |
 
 Vendor → `client.SendEvent` examples (Braze, CleverTap, MoEngage, WebEngage, AppsFlyer, Adjust) are embedded in `js/docs.js` and inserted under **Custom events (2.7)** on the Implementation page.
 
@@ -21,7 +21,7 @@ Vendor → `client.SendEvent` examples (Braze, CleverTap, MoEngage, WebEngage, A
 | `index.html` | Shell, sidebar, CDN scripts |
 | `css/docs.css` | Shared PushApp docs theme |
 | `js/docs.js` | Hash routing, markdown fetch, syntax highlight |
-| `content/README.md` | Integration guide source |
+| `content/integration-guide.md` | Integration guide source |
 | `assets/pushapp-logo.png` | Brand logo |
 | `assets/favicon.png` | Favicon |
 | `.nojekyll` | Disable Jekyll processing for this folder |

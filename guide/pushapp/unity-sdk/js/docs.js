@@ -23,28 +23,28 @@ const PAGES = {
   'getting-started': {
     title: 'Quick checklist',
     repoPath: 'README.md',
-    localPath: 'content/README.md',
+    localPath: 'content/integration-guide.md',
     start: '## What Your App Must Add',
     end: '# Part 1',
   },
   setup: {
     title: 'Setup',
     repoPath: 'README.md',
-    localPath: 'content/README.md',
+    localPath: 'content/integration-guide.md',
     start: '# Part 1',
     end: '# Part 2',
   },
   implementation: {
     title: 'Implementation',
     repoPath: 'README.md',
-    localPath: 'content/README.md',
+    localPath: 'content/integration-guide.md',
     start: '# Part 2',
     end: '# Version',
   },
   version: {
     title: 'Version & license',
     repoPath: 'README.md',
-    localPath: 'content/README.md',
+    localPath: 'content/integration-guide.md',
     start: '# Version',
   },
 };
@@ -129,11 +129,19 @@ async function fetchText(url) {
 }
 
 async function fetchMarkdown(page) {
+  // Prefer local content shipped with this site (PushApp-Unity raw README may 404).
   if (page.localPath) {
     try {
       return await fetchText(page.localPath);
-    } catch (_) {
-      /* try GitHub next */
+    } catch (localErr) {
+      if (page.repoPath) {
+        try {
+          return await fetchText(rawMarkdownUrl(page.repoPath));
+        } catch (_) {
+          throw localErr;
+        }
+      }
+      throw localErr;
     }
   }
   if (page.repoPath) {
@@ -329,8 +337,8 @@ function showError(container, message) {
     <div class="error-banner">
       <strong>Could not load docs.</strong> ${message}
       <p style="margin:0.75rem 0 0">
-        Content is loaded from this site's <code>content/</code> folder
-        (fallback: <a href="https://github.com/mehery-soccom/PushApp-Unity" target="_blank" rel="noopener">PushApp-Unity</a> on GitHub).
+        Content should load from <code>content/integration-guide.md</code> on this site.
+        If this persists, hard-refresh or check that the guide file is deployed.
       </p>
     </div>`;
 }
