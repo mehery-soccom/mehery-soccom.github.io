@@ -7,3 +7,8 @@ logo: "https://cdn.jsdelivr.net/gh/mehery-soccom/mehery-content@main/static/app/
 aux_links:
   "Create Account":
     - "//app.mehery.com"
+
+# Markdown under HTML doc shells is fetched client-side — do not publish as Jekyll pages
+exclude:
+  - guide/pushapp/unity-sdk/content
+  - guide/pushapp/react-native-sdk/content
