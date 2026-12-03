@@ -91,6 +91,7 @@ Choose the SDK based on your platform:
 - Flutter → [View Documentation](./flutter-sdk/)
 - Ionic / Capacitor (iOS & Android) → [View Documentation](./ionic-sdk/)
 - React Native (iOS & Android) → [View Documentation](./react-native-sdk/)
+- Unity (iOS & Android) → [View Documentation](./unity-sdk/)
 
 ---
 
